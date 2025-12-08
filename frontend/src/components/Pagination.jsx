@@ -1,27 +1,12 @@
-function Pagination({ page, totalPages, setPage }) {
+// Pagination.jsx
+import React from "react";
+
+export default function Pagination({ page = 1, totalPages = 1, setPage }) {
   return (
-    <div style={{ marginTop: "20px" }}>
-      <button
-        disabled={page === 1}
-        onClick={() => setPage((p) => p - 1)}
-        style={{ marginRight: "10px" }}
-      >
-        Previous
-      </button>
-
-      <span>
-        Page {page} of {totalPages}
-      </span>
-
-      <button
-        disabled={page === totalPages}
-        onClick={() => setPage((p) => p + 1)}
-        style={{ marginLeft: "10px" }}
-      >
-        Next
-      </button>
+    <div className="pagination" style={{ marginTop: 8 }}>
+      <button className="btn" onClick={() => setPage(Math.max(1, page - 1))} disabled={page <= 1}>Previous</button>
+      <div className="small">Page {page} of {totalPages}</div>
+      <button className="btn" onClick={() => setPage(Math.min(totalPages, page + 1))} disabled={page >= totalPages}>Next</button>
     </div>
   );
 }
-
-export default Pagination;
