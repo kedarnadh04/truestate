@@ -8,9 +8,9 @@ import FilterPanel from "./components/FilterPanel";
 import { useState, useEffect } from "react";
 import axios from "axios";
 
-// ✅ Use Render backend in production, localhost in dev
+// ✅ Updated: auto-use your Render backend URL
 const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
+  import.meta.env.VITE_API_BASE_URL || "https://truestate-iakq.onrender.com";
 
 function App() {
   const [sales, setSales] = useState([]);
@@ -28,7 +28,6 @@ function App() {
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
 
-  // Fetch data from backend
   async function fetchSales() {
     try {
       const res = await axios.get(`${API_BASE_URL}/sales`, {
@@ -54,7 +53,6 @@ function App() {
     }
   }
 
-  // Run fetchSales whenever filters/page change
   useEffect(() => {
     fetchSales();
   }, [
@@ -71,47 +69,8 @@ function App() {
     endDate,
   ]);
 
-  function toggleSelection(value, listSetter, currentList) {
-    if (currentList.includes(value)) {
-      listSetter(currentList.filter((item) => item !== value));
-    } else {
-      listSetter([...currentList, value]);
-    }
-  }
-
   return (
     <div style={{ padding: "20px", fontFamily: "Arial" }}>
       <h1>Retail Sales Dashboard</h1>
 
-      <SearchBar search={search} setSearch={setSearch} setPage={setPage} />
-
-      <FilterPanel
-        selectedRegions={selectedRegions}
-        setSelectedRegions={setSelectedRegions}
-        selectedGenders={selectedGenders}
-        setSelectedGenders={setSelectedGenders}
-        ageMin={ageMin}
-        setAgeMin={setAgeMin}
-        ageMax={ageMax}
-        setAgeMax={setAgeMax}
-        selectedCategories={selectedCategories}
-        setSelectedCategories={setSelectedCategories}
-        selectedPayments={selectedPayments}
-        setSelectedPayments={setSelectedPayments}
-        startDate={startDate}
-        setStartDate={setStartDate}
-        endDate={endDate}
-        setEndDate={setEndDate}
-        setPage={setPage}
-      />
-
-      <SortingDropdown sort={sort} setSort={setSort} setPage={setPage} />
-
-      <SalesTable data={sales} />
-
-      <Pagination page={page} totalPages={totalPages} setPage={setPage} />
-    </div>
-  );
-}
-
-export default App;
+      <SearchBar
