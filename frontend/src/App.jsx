@@ -8,7 +8,7 @@ import FilterPanel from "./components/FilterPanel";
 import { useState, useEffect } from "react";
 import axios from "axios";
 
-// ✅ Updated: auto-use your Render backend URL
+// Backend URL (Render or localhost)
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL || "https://truestate-iakq.onrender.com";
 
@@ -73,4 +73,35 @@ function App() {
     <div style={{ padding: "20px", fontFamily: "Arial" }}>
       <h1>Retail Sales Dashboard</h1>
 
-      <SearchBar
+      <SearchBar search={search} setSearch={setSearch} setPage={setPage} />
+
+      <FilterPanel
+        selectedRegions={selectedRegions}
+        setSelectedRegions={setSelectedRegions}
+        selectedGenders={selectedGenders}
+        setSelectedGenders={setSelectedGenders}
+        ageMin={ageMin}
+        setAgeMin={setAgeMin}
+        ageMax={ageMax}
+        setAgeMax={setAgeMax}
+        selectedCategories={selectedCategories}
+        setSelectedCategories={setSelectedCategories}
+        selectedPayments={selectedPayments}
+        setSelectedPayments={setSelectedPayments}
+        startDate={startDate}
+        setStartDate={setStartDate}
+        endDate={endDate}
+        setEndDate={setEndDate}
+        setPage={setPage}
+      />
+
+      <SortingDropdown sort={sort} setSort={setSort} setPage={setPage} />
+
+      <SalesTable data={sales} />
+
+      <Pagination page={page} totalPages={totalPages} setPage={setPage} />
+    </div>
+  );
+}
+
+export default App;
