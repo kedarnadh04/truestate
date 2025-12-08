@@ -1,3 +1,5 @@
+// frontend/src/App.jsx
+
 import SearchBar from "./components/SearchBar";
 import SortingDropdown from "./components/SortingDropdown";
 import SalesTable from "./components/SalesTable";
@@ -6,8 +8,9 @@ import FilterPanel from "./components/FilterPanel";
 import { useState, useEffect } from "react";
 import axios from "axios";
 
-// ✅ Put this OUTSIDE the component, after imports
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
+// ✅ Use Render backend in production, localhost in dev
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
 
 function App() {
   const [sales, setSales] = useState([]);
@@ -51,7 +54,7 @@ function App() {
     }
   }
 
-  // Run fetchSales when filters change
+  // Run fetchSales whenever filters/page change
   useEffect(() => {
     fetchSales();
   }, [
