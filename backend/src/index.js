@@ -24,7 +24,7 @@ async function startServer() {
     });
 app.get('/sales', (req, res) => {
   const page = parseInt(req.query.page) || 1;
-  const pageSize = 10;
+  const pageSize = all;
 
   const search = (req.query.search || '').toLowerCase();
   const sort = req.query.sort || '';
